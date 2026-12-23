@@ -1,5 +1,7 @@
 # Yoğun Kar ❄️
 
+**Türkçe** | [English](#heavy-snow-english)
+
 Claude masaüstü uygulamasında sohbetin arkasına kar yağdıran bir mod.
 
 - Kar fareyle savrulur, tıklayınca dağılır.
@@ -22,6 +24,37 @@ Terminaldeki bir Claude Code oturumunda:
 Marketplace eklensin mi sorusuna `y` de, sonra kapsamı seç.
 
 Komut satırından:
+
+```
+claude plugin install yogun-kar --marketplace AstroFiru/yogun-kar
+```
+
+---
+
+# Heavy Snow (English)
+
+A mod that makes it snow behind your chat in the Claude desktop app.
+
+- Sweep the snow around with your mouse, or click to blow it away.
+- It piles up on the ground and on the message box, and fills the window in about 5 minutes. Dig through it with your mouse.
+- Two decorated Christmas trees and a snowman stand on top of the snow.
+- Works in light and dark mode.
+
+`/kar kapat` stops the snow and `/kar` starts it again (*kar* is Turkish for snow, *kapat* means turn off).
+
+## Install
+
+In the desktop app: click **+** next to the message box > **Plugins** > **Add marketplace**, enter `AstroFiru/yogun-kar`, then **Add plugin**.
+
+In a Claude Code terminal session:
+
+```
+/plugin install yogun-kar --marketplace AstroFiru/yogun-kar
+```
+
+Answer `y` to add the marketplace, then pick a scope.
+
+From a shell:
 
 ```
 claude plugin install yogun-kar --marketplace AstroFiru/yogun-kar
