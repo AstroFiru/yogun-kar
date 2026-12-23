@@ -8,7 +8,8 @@ Claude masaüstü uygulamasında sohbetin arkasına kar yağdıran bir mod.
 
 - Kar fareyle savrulur, tıklayınca dağılır.
 - Yerde ve mesaj kutusunun üstünde birikir, yaklaşık 5 dakikada pencereyi doldurur. Fareyle kazabilirsin.
-- İki süslü çam ağacı ve bir kardan adam karın üstünde durur.
+- İki süslü çam ağacı, bir kardan adam ve iki çikolatalı kurabiye adam karın üstünde durur.
+- Arkada yıldızlar, hilal ve renkli Noel ışıkları parlar.
 - Açık ve koyu temada çalışır.
 
 `/kar kapat` karı durdurur, `/kar` yeniden başlatır.
@@ -39,7 +40,8 @@ A mod that makes it snow behind your chat in the Claude desktop app.
 
 - Sweep the snow around with your mouse, or click to blow it away.
 - It piles up on the ground and on the message box, and fills the window in about 5 minutes. Dig through it with your mouse.
-- Two decorated Christmas trees and a snowman stand on top of the snow.
+- Two decorated Christmas trees, a snowman and two gingerbread men stand on top of the snow.
+- Stars, a crescent moon and a string of Christmas lights glow behind them.
 - Works in light and dark mode.
 
 `/kar kapat` stops the snow and `/kar` starts it again (*kar* is Turkish for snow, *kapat* means turn off).
