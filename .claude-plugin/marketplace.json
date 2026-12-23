@@ -1,0 +1,5 @@
+{
+  "name": "astrofiru",
+  "owner": { "name": "AstroFiru" },
+  "plugins": [{ "name": "yogun-kar", "source": "./" }]
+}
