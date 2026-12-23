@@ -1,6 +1,7 @@
 {
   "name": "yogun-kar",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Sohbet penceresine yoğun kar yağdırır",
-  "author": { "name": "AstroFiru" }
+  "author": { "name": "AstroFiru" },
+  "license": "MIT"
 }

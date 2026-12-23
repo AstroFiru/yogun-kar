@@ -1,5 +1,7 @@
 # Yoğun Kar ❄️
 
+<img src=".claude-plugin/icon.png" alt="Karda bir kardan adam ve süslü çam ağacı" width="180">
+
 **Türkçe** | [English](#heavy-snow-english)
 
 Claude masaüstü uygulamasında sohbetin arkasına kar yağdıran bir mod.
