@@ -205,6 +205,26 @@ const lights = (at: vec2, high: number) => {
   return vec4(mix(vec3(0.2, 0.32, 0.28), bulb * (0.7 + 0.3 * shine), step(0.01, glow)), max(rope * 0.8, glow))
 }
 
+// Someone skiing, about 48 points high, facing the way of positive x. `k` 0 or 1 picks the clothes.
+const skier = (x: number, y: number, k: number) => {
+  const line = (d: number, w: number) => 1 - smoothstep(w - 0.6, w + 0.6, d)
+  const skis = line(min(seg(x, y, -19, 1.5, 17, 1.5), seg(x, y, 17, 1.5, 23, 5)), 1.4)
+  const poles = line(seg(x, y, 13, 23, -5, 5), 0.8)
+  const legs = line(min(seg(x, y, 0, 4, 6, 13), seg(x, y, 6, 13, -3, 20)), 3.2)
+  const coat = line(min(seg(x, y, -2, 21, 5, 31) - 1.8, seg(x, y, 4, 30, 13, 23)), 2.8)
+  const head = disc(x - 9, y - 39, 5.4)
+  const hat = max(head * step(40, y), disc(x - 8, y - 46, 2.2))
+  const scarf = line(seg(x, y, 6, 34, -9, 35 + 2 * sin(time * 4 + k * 2)), 1.7)
+  const warm = vec3(mix(vec3(0.88, 0.25, 0.28), vec3(0.2, 0.52, 0.85), k))
+  const trim = vec3(mix(vec3(1, 0.82, 0.35), vec3(0.95, 0.4, 0.35), k))
+  let color = vec3(mix(vec3(0.55, 0.6, 0.7), vec3(0.95, 0.62, 0.2), skis))
+  color = vec3(mix(color, vec3(0.22, 0.27, 0.4), legs))
+  color = vec3(mix(color, warm, coat))
+  color = vec3(mix(color, vec3(0.96, 0.78, 0.64), head))
+  color = vec3(mix(color, trim, max(hat, scarf)))
+  return vec4(color, max(max(max(skis, poles), max(legs, coat)), max(head, max(hat, scarf))))
+}
+
 // How high the ground snow stands at `x` points across: rolling, up to over the window's top.
 const heapAt = (x: number) => {
   const deep = pile.sample(vec2(x / size.x, 0.5)).y
@@ -271,9 +291,19 @@ const snow = picture(p => {
   let back = vec3(mix(night, one.rgb, one.a))
   back = vec3(mix(back, man.rgb, man.a))
   back = vec3(mix(back, three.rgb, three.a))
+  // Two skiers cross the window, one each way, and hop now and then. A pixel draws the nearer one.
+  const run = size.x + 160
+  const goRight = mod(time * 62, run) - 80
+  const goLeft = size.x + 80 - mod(time * 47 + run * 0.45, run)
+  const k = step(abs(p.point.x - goLeft), abs(p.point.x - goRight))
+  const skiAt = mix(goRight, goLeft, k)
+  const hop = max(sin(time * 0.9 + k * 2) - 0.7, 0) * 90
+  const facing = 1 - 2 * k
+  const ski = skier((p.point.x - skiAt) * facing, p.point.y - min(heapAt(skiAt), size.y - 120) - hop, k)
+  back = vec3(mix(back, ski.rgb, ski.a))
   // Dimmer at night, so white words still read over it.
   const air = vec3(mix(back, vec3(0.97, 0.985, 1), light * mix(0.6, 1, day)))
   return vec4(mix(air, heap, lying), 1)
 })
 
-export default shader({ fps: 60, passes: [wind, pile, snow] })
+export default shader({ fps: 30, passes: [wind, pile, snow] })
